@@ -1,0 +1,65 @@
+// CyberDog 2 底层 LCM 消息定义
+// 与 cyberdog_motor_sdk (cyberdog2 分支) 的 C++ 头文件字段一一对应。
+// 字段顺序、类型、数组长度必须与运控板侧完全一致，否则 fingerprint 不匹配。
+
+struct motor_ctrl_lcmt {
+    float q_des[12];
+    float qd_des[12];
+    float kp_des[12];
+    float kd_des[12];
+    float tau_des[12];
+}
+
+struct motor_ctrl_state_lcmt {
+    int16_t err_flag;
+    float ctrl_topic_interval;
+}
+
+struct spi_data_t {
+    float q_abad[4];
+    float q_hip[4];
+    float q_knee[4];
+    float qd_abad[4];
+    float qd_hip[4];
+    float qd_knee[4];
+    int32_t flags[12];
+    int32_t spi_driver_status;
+    float tau_abad[4];
+    float tau_hip[4];
+    float tau_knee[4];
+    int16_t tmp_abad[4];
+    int16_t tmp_hip[4];
+    int16_t tmp_knee[4];
+    int8_t reserve[40];
+}
+
+struct state_estimator_lcmt {
+    float p[3];
+    float vWorld[3];
+    float vBody[3];
+    float p_abs[3];
+    float vWorld_abs[3];
+    float vBody_abs[3];
+    float vRemoter[3];
+    float rpy[3];
+    float omegaBody[3];
+    float omegaWorld[3];
+    float quat[4];
+    float aBody[3];
+    float aWorld[3];
+    float contactEstimate[4];
+    int64_t timestamp;
+}
+
+struct leg_control_data_lcmt {
+    float q[12];
+    float qd[12];
+    float p[12];
+    float v[12];
+    float tau_est[12];
+    float force_est[12];
+    float force_desired[12];
+    int32_t q_abad_limit[4];
+    int32_t q_hip_limit[4];
+    int32_t q_knee_limit[4];
+}

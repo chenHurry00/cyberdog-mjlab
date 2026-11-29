@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberdog-mjlab"
+version = "0.1.0"
+description = "CyberDog2 blind locomotion with MJLab and RSL-RL PPO"
+requires-python = ">=3.11"
+dependencies = [
+  "mjlab==1.2.0",
+  "mujoco==3.5.0",
+  "mujoco-warp==3.5.0",
+  "warp-lang==1.12.1",
+  "rsl-rl-lib==5.0.1",
+  "onnx",
+  "onnxruntime",
+  "imageio[ffmpeg]",
+  "tyro",
+  "scipy>=1.13",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cyberdog_mjlab = ["assets/cyberdog2/*.xml", "assets/cyberdog2/*.urdf", "assets/cyberdog2/meshes/*.stl", "assets/motions/cyberdog2/*.npz", "assets/motions/cyberdog2/*.json", "assets/motions/cyberdog2/*.md", "assets/motions/cyberdog2_25cm/*.npz", "assets/motions/cyberdog2_25cm/*.json", "assets/motions/cyberdog2_25cm/*.md"]

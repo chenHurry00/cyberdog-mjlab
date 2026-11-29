@@ -1,0 +1,44 @@
+# 训练与部署产物
+artifacts/
+runs/
+logs/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+*.trt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 编辑器/系统
+.idea/
+.vscode/
+.DS_Store
+
+# 临时
+tmp/
+*.log
+.playwright-mcp/
+.spec-workflow/
+
+# 官方开发文档（本地抓取，不入库）
+docs/cyberdog-blogs/
+
+# 构建产物与本地私有配置
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key

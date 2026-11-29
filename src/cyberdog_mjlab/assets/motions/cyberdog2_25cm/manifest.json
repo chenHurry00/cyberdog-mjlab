@@ -1,0 +1,543 @@
+{
+  "method": "CyberDog2 fixed-root-height IK / unchanged foot targets and contact timing",
+  "source_model_sha256": "077fc7f70ce2ddcfdab814aa0800efa2c974db6c98594b2f7663f779509fb912",
+  "target_model_sha256": "380bf5e41902123f741bdffc1b77593b8a0cfdbedbb65944d9cc7045166afce8",
+  "retarget_code_sha256": "94c0974fbccca39befa2c0b2628c545a8f88390cde4003a7834b87e03cd5807a",
+  "fps": 50.0,
+  "length_scale": 0.6901336820104728,
+  "nominal_height_m": 0.25,
+  "body_names": [
+    "trunk",
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf"
+  ],
+  "joint_names": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+  ],
+  "quaternion_order": "wxyz",
+  "velocity_frame": "world / body origin",
+  "velocity_method": "second-order generalized finite differences + link-origin MuJoCo Jacobians",
+  "contact_method": "per-foot 10th percentile floor + 6mm height threshold; inferred, not force labels",
+  "dynamic_tracking_validated": false,
+  "all_passed_kinematic_checks": true,
+  "input_manifest_sha256": "b3e18d7c89fcabe640abcbf0b6a6a605a7618083ef026697f3273ecce0de9400",
+  "reheight_code_sha256": "e2565f928d51baa254d22e17798d515264c1d8adb0cbe69f9324d0653b543944",
+  "root_height_mean_target_m": 0.25,
+  "height_method": "per-clip target mean with original vertical variation; root Z fixed during IK",
+  "clips": {
+    "cyberdog2_backward": {
+      "frames": 149,
+      "duration_s": 2.96,
+      "ik_error_max_m": 4.5317581084222003e-07,
+      "foot_bottom_min_m": -4.3570945766277513e-07,
+      "contact_height_error_max_m": 4.3570945766277513e-07,
+      "contact_slip_p95_m_s": 5.658412421058748e-07,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.45511297881179985,
+      "joint_speed_max_rad_s": 6.5846034418671895,
+      "joint_step_max_rad": 0.13764696185334657,
+      "root_height_range_m": [
+        0.248168586884569,
+        0.25233989873988516
+      ],
+      "root_height_mean_m": 0.25,
+      "inferred_contact_fraction": [
+        0.5503355704697986,
+        0.5369127516778524,
+        0.5369127516778524,
+        0.5570469798657718
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "8d5a6449f42bca91299e8511b3dab67fa695ca6ebbc54d79bddbb2f32a1f0e9a",
+      "source_sha256": "723e8474bf46782d443bd0ad7fe68dc4c585d75da579c414254078c416d688ee",
+      "original_root_height_mean_m": 0.2725336857690107,
+      "root_height_mean_error_m": 0.0,
+      "output_sha256": "13463f3da252b3b21b601d5ef0efbc2dfe723e090c05dd1f8d7da3b174bd1ad9"
+    },
+    "cyberdog2_backward_fast": {
+      "frames": 250,
+      "duration_s": 4.98,
+      "ik_error_max_m": 5.336168368654287e-07,
+      "foot_bottom_min_m": -4.77215192761643e-07,
+      "contact_height_error_max_m": 4.77215192761643e-07,
+      "contact_slip_p95_m_s": 1.2863076263652518e-06,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.40239191691314347,
+      "joint_speed_max_rad_s": 10.99972928177505,
+      "joint_step_max_rad": 0.27994487590034556,
+      "root_height_range_m": [
+        0.24579069852828977,
+        0.2575270318984985
+      ],
+      "root_height_mean_m": 0.25,
+      "inferred_contact_fraction": [
+        0.488,
+        0.532,
+        0.548,
+        0.516
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "81717a393ff9b4ed39863cc73d90d9bd95e68c3697900a09f39c9f598fedd56a",
+      "source_sha256": "c4a334a962ac32bfba87767a5c9fb75837beba06cad45892fb5be3f136617238",
+      "original_root_height_mean_m": 0.2700630044937134,
+      "root_height_mean_error_m": 0.0,
+      "output_sha256": "5809269ef3510f353c5bd585fca62ef7f399978525b8a0acebf246da1eed3314"
+    },
+    "cyberdog2_backward_faster": {
+      "frames": 250,
+      "duration_s": 4.98,
+      "ik_error_max_m": 6.897506395151324e-07,
+      "foot_bottom_min_m": -6.41869594208283e-07,
+      "contact_height_error_max_m": 6.41869594208283e-07,
+      "contact_slip_p95_m_s": 2.6029881617479704e-06,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.32232221249452475,
+      "joint_speed_max_rad_s": 11.273411285169137,
+      "joint_step_max_rad": 0.23585670823638116,
+      "root_height_range_m": [
+        0.24439414179325103,
+        0.2726171199083328
+      ],
+      "root_height_mean_m": 0.25000000000000006,
+      "inferred_contact_fraction": [
+        0.432,
+        0.42,
+        0.412,
+        0.428
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "8ebc4f087be8202eff5c481c1f92c615fc852992391f382a2d177d37c17105c5",
+      "source_sha256": "2ae38197012910d5537f6be194a5b5d05fe088fcabc3b27e5eb645036410f2b3",
+      "original_root_height_mean_m": 0.2743622776269913,
+      "root_height_mean_error_m": 5.551115123125783e-17,
+      "output_sha256": "970d360df88620333e4fbbe43f650f551f005dd6bfac587d3fe86eef03e82fd6"
+    },
+    "cyberdog2_forward": {
+      "frames": 149,
+      "duration_s": 2.96,
+      "ik_error_max_m": 5.957370869550143e-07,
+      "foot_bottom_min_m": -5.637348567226474e-07,
+      "contact_height_error_max_m": 5.637348567226474e-07,
+      "contact_slip_p95_m_s": 8.137059449452941e-07,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.5255640493379072,
+      "joint_speed_max_rad_s": 7.222911476352506,
+      "joint_step_max_rad": 0.16485062806892903,
+      "root_height_range_m": [
+        0.24409594451821093,
+        0.25250684534943346
+      ],
+      "root_height_mean_m": 0.25,
+      "inferred_contact_fraction": [
+        0.5771812080536913,
+        0.5637583892617449,
+        0.5637583892617449,
+        0.5704697986577181
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "711e8a0ca0d0ea92358dafa76347296a9f858e42d32b3e51816ab718528eaa4f",
+      "source_sha256": "58b50b6aa1c36413f9fe0cad1b34166a7aa5a103b7a84fdeecef698883afaf53",
+      "original_root_height_mean_m": 0.2769708105381703,
+      "root_height_mean_error_m": 0.0,
+      "output_sha256": "f1ee10b6c2b2bab25688041412a6b961eae7139c57fcda493f848668d92d76b7"
+    },
+    "cyberdog2_forward_fast": {
+      "frames": 249,
+      "duration_s": 4.96,
+      "ik_error_max_m": 8.488343047109776e-07,
+      "foot_bottom_min_m": -7.4574393067392e-07,
+      "contact_height_error_max_m": 7.4574393067392e-07,
+      "contact_slip_p95_m_s": 2.6369552599877314e-06,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.2520291819441406,
+      "joint_speed_max_rad_s": 10.99527265377149,
+      "joint_step_max_rad": 0.23584940006858113,
+      "root_height_range_m": [
+        0.22722434662432078,
+        0.25956743620485667
+      ],
+      "root_height_mean_m": 0.2500000000000001,
+      "inferred_contact_fraction": [
+        0.5301204819277109,
+        0.5341365461847389,
+        0.5461847389558233,
+        0.5421686746987951
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "19bb6c5330d96d40b8dc6a5a8099f2bea6257adbe875641aa062a142738cc374",
+      "source_sha256": "a2c856b4c7e434f39011959717550cdf77cc195db54164bf7f50ac48bb5c78ef",
+      "original_root_height_mean_m": 0.2738094065323412,
+      "root_height_mean_error_m": 1.1102230246251565e-16,
+      "output_sha256": "e6fda48d2399f0104eb8cdd79acc0c8c912a88235815df42c168c90427cf30bc"
+    },
+    "cyberdog2_forward_faster": {
+      "frames": 249,
+      "duration_s": 4.96,
+      "ik_error_max_m": 9.715938129631325e-07,
+      "foot_bottom_min_m": -8.875582402194382e-07,
+      "contact_height_error_max_m": 8.875582402194382e-07,
+      "contact_slip_p95_m_s": 4.538794397433377e-06,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.3496378566045474,
+      "joint_speed_max_rad_s": 13.369409681561903,
+      "joint_step_max_rad": 0.2824179344238201,
+      "root_height_range_m": [
+        0.2401034666831235,
+        0.26859558957168855
+      ],
+      "root_height_mean_m": 0.25,
+      "inferred_contact_fraction": [
+        0.36947791164658633,
+        0.40963855421686746,
+        0.43775100401606426,
+        0.41365461847389556
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "1c7a6d99465af12cbbceebb7dd3952599067dbfcaf77c816f3ca3d369daea520",
+      "source_sha256": "74d374c57d4aa7158895672b75e4db42bf68932e1996b3872ac1e8fd4c48dc5f",
+      "original_root_height_mean_m": 0.2803341613476535,
+      "root_height_mean_error_m": 0.0,
+      "output_sha256": "7085222ec034d83fc658b39788268b4ebdade6ad1dc8fcf88afdb47e57fa3bc1"
+    },
+    "cyberdog2_left": {
+      "frames": 149,
+      "duration_s": 2.96,
+      "ik_error_max_m": 5.053266197979019e-07,
+      "foot_bottom_min_m": -4.5186105652669784e-07,
+      "contact_height_error_max_m": 4.5186105652669784e-07,
+      "contact_slip_p95_m_s": 4.077614363698996e-07,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.3768973708994144,
+      "joint_speed_max_rad_s": 6.3985699821664355,
+      "joint_step_max_rad": 0.13022998170965017,
+      "root_height_range_m": [
+        0.24772717588699905,
+        0.25111870997704117
+      ],
+      "root_height_mean_m": 0.25000000000000006,
+      "inferred_contact_fraction": [
+        0.5637583892617449,
+        0.5369127516778524,
+        0.5704697986577181,
+        0.5369127516778524
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "8c827fb6a86be2839c96da2ba99ecd9e99187606ad3495a2ab102fafea4f3fa7",
+      "source_sha256": "d8ecf6af70904035cf80613952b1a10078194af29d2fca569bb9db74ffa7b1c9",
+      "original_root_height_mean_m": 0.27379013067923935,
+      "root_height_mean_error_m": 5.551115123125783e-17,
+      "output_sha256": "82c896a1674ba4a52d3222f941e3b731ed2448eaaa8663441da7332d676279f8"
+    },
+    "cyberdog2_left_fast": {
+      "frames": 250,
+      "duration_s": 4.98,
+      "ik_error_max_m": 7.782378953763022e-07,
+      "foot_bottom_min_m": -6.625069953851426e-07,
+      "contact_height_error_max_m": 6.625069953851426e-07,
+      "contact_slip_p95_m_s": 1.5088502753055887e-06,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.22987726678905152,
+      "joint_speed_max_rad_s": 8.521502947524779,
+      "joint_step_max_rad": 0.17792351178829224,
+      "root_height_range_m": [
+        0.24495533263683317,
+        0.2531360999345779
+      ],
+      "root_height_mean_m": 0.25,
+      "inferred_contact_fraction": [
+        0.54,
+        0.5,
+        0.512,
+        0.552
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "95f7e6353479ab8dabb83a30a74447c86cad75e5025da0e048daff6177545b81",
+      "source_sha256": "b83da94a6b61bb4e475b8256058032a063c3d62e270234107c622fadc93d4d94",
+      "original_root_height_mean_m": 0.27197408521175387,
+      "root_height_mean_error_m": 0.0,
+      "output_sha256": "820c92502a06f6a98893d9c52b5b9c8d67617d75387f30f2b45e323d32286b7b"
+    },
+    "cyberdog2_right": {
+      "frames": 149,
+      "duration_s": 2.96,
+      "ik_error_max_m": 5.18336098637114e-07,
+      "foot_bottom_min_m": -4.5062584006980155e-07,
+      "contact_height_error_max_m": 4.5062584006980155e-07,
+      "contact_slip_p95_m_s": 4.138853212867811e-07,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.3749066064969529,
+      "joint_speed_max_rad_s": 8.730891721447453,
+      "joint_step_max_rad": 0.17461783442894907,
+      "root_height_range_m": [
+        0.2475449712884506,
+        0.25142198521018827
+      ],
+      "root_height_mean_m": 0.25,
+      "inferred_contact_fraction": [
+        0.5369127516778524,
+        0.5704697986577181,
+        0.5436241610738255,
+        0.5704697986577181
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "57c78b8c9394eab615933e62f0d5efec8ba76ac2b7159f6ffc6ab00564a4eea5",
+      "source_sha256": "0d050fc7fc0a9d7b024d0975f311c741b5b40a8e4440cbe64d0a2e33d06e410e",
+      "original_root_height_mean_m": 0.2740278570043961,
+      "root_height_mean_error_m": 0.0,
+      "output_sha256": "9caf38b4be8c7d2ec651083b34172aaea7fc4b0ce8bc66b802ee7e4c9cdf4254"
+    },
+    "cyberdog2_right_fast": {
+      "frames": 250,
+      "duration_s": 4.98,
+      "ik_error_max_m": 7.469524392042056e-07,
+      "foot_bottom_min_m": -6.061641440562038e-07,
+      "contact_height_error_max_m": 6.061641440562038e-07,
+      "contact_slip_p95_m_s": 1.576337672430379e-06,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.22614223426704105,
+      "joint_speed_max_rad_s": 8.516245813085677,
+      "joint_step_max_rad": 0.17791267958664814,
+      "root_height_range_m": [
+        0.24769803512096406,
+        0.25349998104572297
+      ],
+      "root_height_mean_m": 0.25000000000000006,
+      "inferred_contact_fraction": [
+        0.524,
+        0.516,
+        0.524,
+        0.536
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "447977a6a534c56cdf1195d09ecb2521710c027899b8868333ef6094c9bb4226",
+      "source_sha256": "4a56b162b60d0ff605185aa2408251011ed9627062d7ec87cd2a6b12b8b13e9d",
+      "original_root_height_mean_m": 0.27226189148426055,
+      "root_height_mean_error_m": 5.551115123125783e-17,
+      "output_sha256": "4db164e6446f672223df929c9c37a15fe10f6ef8b675413a127f5d70182a57bc"
+    },
+    "cyberdog2_stance": {
+      "frames": 147,
+      "duration_s": 2.92,
+      "ik_error_max_m": 4.2332172078607935e-07,
+      "foot_bottom_min_m": -3.9500414659651706e-07,
+      "contact_height_error_max_m": 3.9500414659651706e-07,
+      "contact_slip_p95_m_s": 2.4123312503736843e-09,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.5666898025861983,
+      "joint_speed_max_rad_s": 0.061507662811460806,
+      "joint_step_max_rad": 0.0016263746539273427,
+      "root_height_range_m": [
+        0.24988174438476562,
+        0.25012844800949097
+      ],
+      "root_height_mean_m": 0.25,
+      "inferred_contact_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "8b20eb913677e3df726d04ad27451338aa33b62d9d946aeb9a122e3cfd9cf6e5",
+      "source_sha256": "9a1989dc92f6e980b706e99ead2a8b695477d7cb3aa344273d6f0c0ee6da0ba4",
+      "original_root_height_mean_m": 0.2710660994052887,
+      "root_height_mean_error_m": 0.0,
+      "output_sha256": "0d147c7000f7c850ec3fd10a91c877f9bcb6baf6093b3d22856737892835ec99"
+    },
+    "cyberdog2_turn_left": {
+      "frames": 249,
+      "duration_s": 4.96,
+      "ik_error_max_m": 4.121199366624394e-07,
+      "foot_bottom_min_m": -3.805279427220032e-07,
+      "contact_height_error_max_m": 3.805279427220032e-07,
+      "contact_slip_p95_m_s": 9.831654183461964e-08,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.5037527135038076,
+      "joint_speed_max_rad_s": 5.4021475077559,
+      "joint_step_max_rad": 0.11288596662403183,
+      "root_height_range_m": [
+        0.24855112048038036,
+        0.2509255311096528
+      ],
+      "root_height_mean_m": 0.24999999999999994,
+      "inferred_contact_fraction": [
+        0.5461847389558233,
+        0.5823293172690763,
+        0.5823293172690763,
+        0.5461847389558233
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "04bc85f4869e601b0378d647b184e3c3453796acc9a6d1bdfab046d392b8fbdd",
+      "source_sha256": "9d338e4e81cac8325d223c2e3c48f6b3a2b94c4ba30c835d43f2203bf1eaa797",
+      "original_root_height_mean_m": 0.2717574336921355,
+      "root_height_mean_error_m": 5.551115123125783e-17,
+      "output_sha256": "32d5b298a2f7e06afc86969f52d4dd4f6e9fb1975f2a538aaebcd35d9e92f463"
+    },
+    "cyberdog2_turn_left_fast": {
+      "frames": 250,
+      "duration_s": 4.98,
+      "ik_error_max_m": 4.1884685386693646e-07,
+      "foot_bottom_min_m": -3.8764218055972743e-07,
+      "contact_height_error_max_m": 3.8764218055972743e-07,
+      "contact_slip_p95_m_s": 1.949707219804214e-07,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.4362878172811665,
+      "joint_speed_max_rad_s": 6.804266520215407,
+      "joint_step_max_rad": 0.16123806816453623,
+      "root_height_range_m": [
+        0.24804492211341855,
+        0.2512259624004364
+      ],
+      "root_height_mean_m": 0.25000000000000006,
+      "inferred_contact_fraction": [
+        0.576,
+        0.552,
+        0.56,
+        0.576
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "d687fa2efb030f67eab54261478e608d6f8aecb06db0684c9315ae2df0d392cb",
+      "source_sha256": "2b53ece450264a4d5b390229b0299b87d313e3b4036674ff2125a391c1afa301",
+      "original_root_height_mean_m": 0.2721841790676117,
+      "root_height_mean_error_m": 5.551115123125783e-17,
+      "output_sha256": "26981e5af8821b3605c11f83832284e5e0f3f35d9eb16dd2dbace7ba1a276349"
+    },
+    "cyberdog2_turn_left_faster": {
+      "frames": 250,
+      "duration_s": 4.98,
+      "ik_error_max_m": 4.368679583346624e-07,
+      "foot_bottom_min_m": -4.00475219635571e-07,
+      "contact_height_error_max_m": 4.00475219635571e-07,
+      "contact_slip_p95_m_s": 3.106488134061742e-07,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.38190861747101473,
+      "joint_speed_max_rad_s": 6.0313501306811235,
+      "joint_step_max_rad": 0.1228985344403204,
+      "root_height_range_m": [
+        0.2473231302499771,
+        0.2517268406152725
+      ],
+      "root_height_mean_m": 0.25000000000000006,
+      "inferred_contact_fraction": [
+        0.568,
+        0.568,
+        0.568,
+        0.568
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "59c2c2783b69d1e358d87967672cceaa80db693c6f6d81af348e42f0f8a9e61a",
+      "source_sha256": "d21f71a7e2b6a8c43ca92c96c793aa6b252474f293e0e305a0300d8c716129ee",
+      "original_root_height_mean_m": 0.2726519061326981,
+      "root_height_mean_error_m": 5.551115123125783e-17,
+      "output_sha256": "b8261689c1e8630caa1ddb9bd1551f1b2f74e47bd380576dc67697df5e286271"
+    },
+    "cyberdog2_turn_right": {
+      "frames": 250,
+      "duration_s": 4.98,
+      "ik_error_max_m": 4.11775596662273e-07,
+      "foot_bottom_min_m": -3.8221707891403223e-07,
+      "contact_height_error_max_m": 3.8221707891403223e-07,
+      "contact_slip_p95_m_s": 9.694860927913228e-08,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.4991611396378951,
+      "joint_speed_max_rad_s": 5.385511427342343,
+      "joint_step_max_rad": 0.11283268817202496,
+      "root_height_range_m": [
+        0.24854403829574584,
+        0.250978768825531
+      ],
+      "root_height_mean_m": 0.25,
+      "inferred_contact_fraction": [
+        0.584,
+        0.544,
+        0.544,
+        0.584
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "95fc3fe80293133ef2df233f85a42343096f2e0333f2115b32068bb26b996e57",
+      "source_sha256": "d80a3b8045b84580c0c368e6d5ca2efba2aafa2153fef3d0db099053eb7b24d0",
+      "original_root_height_mean_m": 0.2717871358394623,
+      "root_height_mean_error_m": 0.0,
+      "output_sha256": "559b778eca998d08e1fa2ba12ac64a00daf87bbc76aafddd62411d856b2c36a2"
+    },
+    "cyberdog2_turn_right_fast": {
+      "frames": 250,
+      "duration_s": 4.98,
+      "ik_error_max_m": 4.165471219320333e-07,
+      "foot_bottom_min_m": -3.851140386416929e-07,
+      "contact_height_error_max_m": 3.851140386416929e-07,
+      "contact_slip_p95_m_s": 1.9580330119934693e-07,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.4232696302172707,
+      "joint_speed_max_rad_s": 5.593043385021218,
+      "joint_step_max_rad": 0.11559778234053608,
+      "root_height_range_m": [
+        0.24796727466583252,
+        0.2512166516780853
+      ],
+      "root_height_mean_m": 0.24999999999999997,
+      "inferred_contact_fraction": [
+        0.572,
+        0.564,
+        0.564,
+        0.572
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "faa524fc86988254f04cbf097da48f624e3d69c3703600fa0d629eac10dc8a1f",
+      "source_sha256": "b68e4d5e026ad3c9724ef824eb1b393bd7d198df1bda169b595ecc91b65917d7",
+      "original_root_height_mean_m": 0.2722142322063446,
+      "root_height_mean_error_m": 2.7755575615628914e-17,
+      "output_sha256": "7202259fb18b8b8f3d8fdda681aab0d5c01e8b0f0e7cc5531345001a282d9686"
+    },
+    "cyberdog2_turn_right_faster": {
+      "frames": 250,
+      "duration_s": 4.98,
+      "ik_error_max_m": 4.370370112969763e-07,
+      "foot_bottom_min_m": -3.977349465437985e-07,
+      "contact_height_error_max_m": 3.977349465437985e-07,
+      "contact_slip_p95_m_s": 3.0571635699509227e-07,
+      "nonfoot_penetration_max_m": 0.0,
+      "joint_limit_margin_min_rad": 0.36175843361503884,
+      "joint_speed_max_rad_s": 6.042102524491543,
+      "joint_step_max_rad": 0.12313043129289203,
+      "root_height_range_m": [
+        0.24706105601787565,
+        0.2516238213777542
+      ],
+      "root_height_mean_m": 0.25,
+      "inferred_contact_fraction": [
+        0.544,
+        0.584,
+        0.584,
+        0.544
+      ],
+      "passed_kinematic_checks": true,
+      "input_sha256": "65a54f76b63b817eafc74b78bf81e21c9ced56732c7e81715aff1fd55b89376f",
+      "source_sha256": "79a22c0a623e67030dee80721c588f0834a11c7be89477e9a791409af7007c97",
+      "original_root_height_mean_m": 0.27269394981861117,
+      "root_height_mean_error_m": 0.0,
+      "output_sha256": "72c279c06cb9ce2cc777dc5f7eb64fe9d462158ec3759820a695d695378275e6"
+    }
+  }
+}

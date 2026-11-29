@@ -1,0 +1,192 @@
+{
+  "clips": {
+    "cyberdog2_backward": {
+      "frames": 149,
+      "fk_position_max_m": 8.1727471724927e-08,
+      "fk_orientation_1_minus_abs_dot_max": 3.217116006926091e-08,
+      "finite_difference_velocity_max_error": 0.013581790030002594,
+      "kinematic_velocity_max_error": 4.439357479402162e-07,
+      "joint_limit_margin_min_rad": 0.39516539838622877,
+      "foot_bottom_min_m": -1.4599903703713113e-07,
+      "contact_slip_p95_m_s": 9.630866964804775e-07,
+      "passed": true
+    },
+    "cyberdog2_backward_fast": {
+      "frames": 250,
+      "fk_position_max_m": 2.254176360544096e-07,
+      "fk_orientation_1_minus_abs_dot_max": 3.23583208006184e-08,
+      "finite_difference_velocity_max_error": 0.10723835974931717,
+      "kinematic_velocity_max_error": 7.07732116023152e-07,
+      "joint_limit_margin_min_rad": 0.14642514255355665,
+      "foot_bottom_min_m": -1.9141795446972476e-07,
+      "contact_slip_p95_m_s": 3.373545120690556e-06,
+      "passed": true
+    },
+    "cyberdog2_backward_faster": {
+      "frames": 250,
+      "fk_position_max_m": 2.2456735557279483e-07,
+      "fk_orientation_1_minus_abs_dot_max": 3.906392054275898e-08,
+      "finite_difference_velocity_max_error": 0.0442877896130085,
+      "kinematic_velocity_max_error": 8.817031389440899e-07,
+      "joint_limit_margin_min_rad": 0.09983850982497999,
+      "foot_bottom_min_m": -2.0558554243363392e-07,
+      "contact_slip_p95_m_s": 5.042430621328865e-06,
+      "passed": true
+    },
+    "cyberdog2_forward": {
+      "frames": 149,
+      "fk_position_max_m": 8.599860932416478e-08,
+      "fk_orientation_1_minus_abs_dot_max": 3.181382268735433e-08,
+      "finite_difference_velocity_max_error": 0.013082213699817657,
+      "kinematic_velocity_max_error": 4.522772290016519e-07,
+      "joint_limit_margin_min_rad": 0.38927312162231276,
+      "foot_bottom_min_m": -9.844652810661603e-08,
+      "contact_slip_p95_m_s": 1.0719576416922945e-06,
+      "passed": true
+    },
+    "cyberdog2_forward_fast": {
+      "frames": 249,
+      "fk_position_max_m": 2.3249544623132273e-07,
+      "fk_orientation_1_minus_abs_dot_max": 3.848739404954671e-08,
+      "finite_difference_velocity_max_error": 0.05122588947415352,
+      "kinematic_velocity_max_error": 7.665608325879703e-07,
+      "joint_limit_margin_min_rad": 0.010000005033720227,
+      "foot_bottom_min_m": -6.68020108517825e-07,
+      "contact_slip_p95_m_s": 8.524040456002265e-05,
+      "passed": true
+    },
+    "cyberdog2_forward_faster": {
+      "frames": 249,
+      "fk_position_max_m": 4.490476411976578e-07,
+      "fk_orientation_1_minus_abs_dot_max": 3.511757407093086e-08,
+      "finite_difference_velocity_max_error": 0.058130308985710144,
+      "kinematic_velocity_max_error": 8.743499524399567e-07,
+      "joint_limit_margin_min_rad": 0.010000005033720227,
+      "foot_bottom_min_m": -2.1981654680855445e-07,
+      "contact_slip_p95_m_s": 9.995616838393897e-06,
+      "passed": true
+    },
+    "cyberdog2_left": {
+      "frames": 149,
+      "fk_position_max_m": 4.526835630148008e-08,
+      "fk_orientation_1_minus_abs_dot_max": 3.231712564222278e-08,
+      "finite_difference_velocity_max_error": 0.007585257291793823,
+      "kinematic_velocity_max_error": 5.095127284526768e-07,
+      "joint_limit_margin_min_rad": 0.4020296480924971,
+      "foot_bottom_min_m": -1.952003826459492e-07,
+      "contact_slip_p95_m_s": 6.84826164157818e-07,
+      "passed": true
+    },
+    "cyberdog2_left_fast": {
+      "frames": 250,
+      "fk_position_max_m": 1.205496269117708e-07,
+      "fk_orientation_1_minus_abs_dot_max": 3.247096191927312e-08,
+      "finite_difference_velocity_max_error": 0.013911530375480652,
+      "kinematic_velocity_max_error": 7.49706628333513e-07,
+      "joint_limit_margin_min_rad": 0.010000005033720227,
+      "foot_bottom_min_m": -2.751090942935963e-07,
+      "contact_slip_p95_m_s": 3.1131082308180702e-06,
+      "passed": true
+    },
+    "cyberdog2_right": {
+      "frames": 149,
+      "fk_position_max_m": 4.062201513461226e-08,
+      "fk_orientation_1_minus_abs_dot_max": 3.1895390439906635e-08,
+      "finite_difference_velocity_max_error": 0.03616595268249512,
+      "kinematic_velocity_max_error": 5.882173601534646e-07,
+      "joint_limit_margin_min_rad": 0.3513048436910994,
+      "foot_bottom_min_m": -2.098192769077467e-07,
+      "contact_slip_p95_m_s": 7.135407282591935e-07,
+      "passed": true
+    },
+    "cyberdog2_right_fast": {
+      "frames": 250,
+      "fk_position_max_m": 1.182453495111146e-07,
+      "fk_orientation_1_minus_abs_dot_max": 3.219242505902997e-08,
+      "finite_difference_velocity_max_error": 0.014014959335327148,
+      "kinematic_velocity_max_error": 6.9129527346945e-07,
+      "joint_limit_margin_min_rad": 0.010000005033720227,
+      "foot_bottom_min_m": -2.820623495707053e-07,
+      "contact_slip_p95_m_s": 2.662094035558666e-06,
+      "passed": true
+    },
+    "cyberdog2_stance": {
+      "frames": 147,
+      "fk_position_max_m": 3.0137646613865305e-08,
+      "fk_orientation_1_minus_abs_dot_max": 3.2073072309124484e-08,
+      "finite_difference_velocity_max_error": 4.571862518787384e-06,
+      "kinematic_velocity_max_error": 3.025458002181569e-09,
+      "joint_limit_margin_min_rad": 0.5764796320922759,
+      "foot_bottom_min_m": -3.1665847288059323e-08,
+      "contact_slip_p95_m_s": 4.3510385081513905e-07,
+      "passed": true
+    },
+    "cyberdog2_turn_left": {
+      "frames": 249,
+      "fk_position_max_m": 3.069808524284492e-08,
+      "fk_orientation_1_minus_abs_dot_max": 3.907951739989812e-08,
+      "finite_difference_velocity_max_error": 0.007373929023742676,
+      "kinematic_velocity_max_error": 3.810789630520617e-07,
+      "joint_limit_margin_min_rad": 0.5234571058876899,
+      "foot_bottom_min_m": -1.906602137106972e-07,
+      "contact_slip_p95_m_s": 5.238212322049701e-07,
+      "passed": true
+    },
+    "cyberdog2_turn_left_fast": {
+      "frames": 250,
+      "fk_position_max_m": 3.017029295790847e-08,
+      "fk_orientation_1_minus_abs_dot_max": 4.0284824365244276e-08,
+      "finite_difference_velocity_max_error": 0.01442481018602848,
+      "kinematic_velocity_max_error": 3.8358661624826595e-07,
+      "joint_limit_margin_min_rad": 0.46296122266129525,
+      "foot_bottom_min_m": -2.1546610635622687e-07,
+      "contact_slip_p95_m_s": 6.368954222216424e-07,
+      "passed": true
+    },
+    "cyberdog2_turn_left_faster": {
+      "frames": 250,
+      "fk_position_max_m": 3.108446980124815e-08,
+      "fk_orientation_1_minus_abs_dot_max": 3.846311846800177e-08,
+      "finite_difference_velocity_max_error": 0.018455930054187775,
+      "kinematic_velocity_max_error": 4.6764589312076055e-07,
+      "joint_limit_margin_min_rad": 0.41358397497014077,
+      "foot_bottom_min_m": -2.540435369673133e-07,
+      "contact_slip_p95_m_s": 7.338866445461301e-07,
+      "passed": true
+    },
+    "cyberdog2_turn_right": {
+      "frames": 250,
+      "fk_position_max_m": 2.9776623270342504e-08,
+      "fk_orientation_1_minus_abs_dot_max": 3.790385094681881e-08,
+      "finite_difference_velocity_max_error": 0.007402971386909485,
+      "kinematic_velocity_max_error": 3.975933600131043e-07,
+      "joint_limit_margin_min_rad": 0.5191325802929786,
+      "foot_bottom_min_m": -1.8701585409106047e-07,
+      "contact_slip_p95_m_s": 5.390449490672365e-07,
+      "passed": true
+    },
+    "cyberdog2_turn_right_fast": {
+      "frames": 250,
+      "fk_position_max_m": 3.089064600687845e-08,
+      "fk_orientation_1_minus_abs_dot_max": 4.143505738518627e-08,
+      "finite_difference_velocity_max_error": 0.008997753262519836,
+      "kinematic_velocity_max_error": 3.564620332241475e-07,
+      "joint_limit_margin_min_rad": 0.4508867223389533,
+      "foot_bottom_min_m": -2.0628902662120363e-07,
+      "contact_slip_p95_m_s": 6.590992156104566e-07,
+      "passed": true
+    },
+    "cyberdog2_turn_right_faster": {
+      "frames": 250,
+      "fk_position_max_m": 3.011286983940103e-08,
+      "fk_orientation_1_minus_abs_dot_max": 4.00274582368354e-08,
+      "finite_difference_velocity_max_error": 0.01935887336730957,
+      "kinematic_velocity_max_error": 4.280532865941211e-07,
+      "joint_limit_margin_min_rad": 0.39567361368016274,
+      "foot_bottom_min_m": -2.4043491151856666e-07,
+      "contact_slip_p95_m_s": 7.941703313124376e-07,
+      "passed": true
+    }
+  },
+  "passed": true
+}
