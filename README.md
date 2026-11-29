@@ -16,7 +16,7 @@ Flat / Rough PPO · AMP 运动先验 · 轨迹重定向 · ONNX / TensorRT
 
 <img src="docs/assets/hero.png" width="100%" alt="CyberDog2 模型与仿真、学习、部署工作流">
 
-[快速开始](#快速开始) · [训练任务](#训练任务) · [回放与评估](#回放与评估) · [Jetson 部署](#jetson-部署) · [文档](docs/README.md)
+[实机演示](#实机演示) · [快速开始](#快速开始) · [训练任务](#训练任务) · [Jetson 部署](#jetson-部署) · [文档](docs/README.md)
 
 </div>
 
@@ -31,13 +31,24 @@ Flat / Rough PPO · AMP 运动先验 · 轨迹重定向 · ONNX / TensorRT
 | **运动数据** | 足轨迹重定向与低高度专家；两组各 17 段、50 Hz 的 NPZ |
 | **目标设备部署** | ONNX → TensorRT → LCM；50 Hz 控制循环与键盘 TUI |
 
-## 运动预览
+## 实机演示
+
+<p align="center">
+  <img src="docs/assets/real-world-preview.gif" width="480" alt="CyberDog2 实机行走与转向演示">
+  <br>
+  <sub>CyberDog2 · 实机行走与转向</sub>
+</p>
+
+<details>
+<summary>专家轨迹预览</summary>
 
 <p align="center">
   <img src="docs/assets/motion-preview.gif" width="760" alt="使用包内 CyberDog2 模型回放 25 cm 前进专家轨迹">
   <br>
   <sub>CyberDog2 · 25 cm 前进专家轨迹</sub>
 </p>
+
+</details>
 
 ## 快速开始
 
