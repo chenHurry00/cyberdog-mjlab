@@ -45,6 +45,19 @@ _ConfigLoader.add_multi_constructor(
 def _restore(template, saved, path: str):
     """按现有类型还原数值；结构或回调变更必须显式迁移，不能静默回退。"""
     if (
+        path == "env.terminations.patch_boundary"
+        and template is None
+        and isinstance(saved, dict)
+        and saved.get("func")
+        == _PythonTag("cyberdog_mjlab.tasks.mdp.terrain.patch_boundary")
+    ):
+        # 固定难度旧Rough有提前边界重置；只恢复旧YAML，不加回新训练配置。
+        from mjlab.managers import TerminationTermCfg
+
+        from cyberdog_mjlab.tasks.mdp.terrain import patch_boundary
+
+        template = TerminationTermCfg(func=patch_boundary, time_out=True)
+    if (
         path == "env.scene.entities.robot.collisions[0]"
         and isinstance(saved, dict)
         and isinstance(saved.get("condim"), dict)

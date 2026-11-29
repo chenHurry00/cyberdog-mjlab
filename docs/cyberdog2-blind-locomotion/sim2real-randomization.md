@@ -1,6 +1,6 @@
 # 唯一 Flat 任务与域随机化、延迟实现
 
-当前范围：Flat任务合并、域随机化/延迟及MoE最终仿真方案对齐已完成首轮验证。用户现授权开始新动力学下的Flat训练；本阶段仅仿真，不做实机。
+当前范围：Flat任务配置、域随机化/延迟及MoE最终仿真方案对齐已完成首轮验证。用户现授权开始新动力学下的Flat训练；本阶段仅仿真，不做实机。
 
 ## 实现契约与进度
 
@@ -13,7 +13,7 @@
 
 当前阶段：已回收MoE完整迁移文档及最后E5训练的实际YAML，补齐默认接触、全身摩擦/自碰撞、策略周期加速度、训练reset和覆盖式推扰。35项CPU回归通过，参考原函数逐值对照通过，名义GPU检查零失败；完整随机化脚本16环境250步出现1次失败终止，无非有限值。历史策略在新配置下八场景全部存活、2/8满足原高度/跟踪线。Flat保留1 ms物理积分、20 ms策略周期、5 ms延迟档位；用户明确本阶段不做实机；随后已授权并启动新动力学Flat训练，见下方冻结训练记录。
 
-## 任务合并
+## 任务配置
 
 | 当前任务 | 用途 | actor/critic/action |
 |---|---|---|
@@ -21,7 +21,7 @@
 | `CyberDog2-AMP-Flat` | 原始专家与原始站姿的 AMP | 45/72/12 |
 | `CyberDog2-AMP-Flat-25cm` | 较低专家与站姿的 AMP | 45/72/12 |
 
-移除 `CyberDog2-Flat-25cm` 注册、专用训练入口及独立 runner 工厂。统一入口为 `scripts/train_cyberdog2.py`，训练目录前缀 `cyberdog2_flat`，默认 4001 次更新、每 500 次保存，与当前低站姿 Flat 的预算一致。参考姿态/高度放入 `tasks/stance_cfg.py`，默认高度仍为 0.25 m，但高度不再出现在 Flat 任务名中。
+Flat 使用 `scripts/train_cyberdog2.py`，训练目录前缀 `cyberdog2_flat`，默认 4001 次更新、每 500 次保存。参考姿态与高度位于 `tasks/stance_cfg.py`，默认高度为 0.25 m。
 
 `cyberdog2_base_env_cfg()` 只提供共享 MDP，不注册为第二个 Flat；原 AMP 由它构造，避免被新 Flat 默认站姿和高度奖励影响。`CyberDog2-AMP-Flat-25cm` 继续使用较低专家及共享站姿配置。
 
@@ -273,8 +273,8 @@ CyberDogDelayedActuatorCfg(
 
 验证使用训练工作站既有amp_mjlab的独立 `/tmp/cyberdog-precommit-review-ywyi3lte` 副本，`CUDA_VISIBLE_DEVICES`为空，不修改训练、播放或实机运行：完整59项CPU回归通过，覆盖Flat/AMP、执行器/延迟、历史配置、续训、部署、重定向和高度。48个改动相关Python文件通过独立Ruff基础错误/未使用导入/导入顺序检查及格式检查。wheel构建通过，包含两组各17段NPZ、1个MJCF及5个STL，不包含训练产物。完整日志、检查摘要和源码SHA在 `artifacts/cyberdog2-flat-e5-training/review/`（开发归档，未随仓库分发）。未新增训练或GPU行为评估，审查通过，提交以Git历史为准。
 
-## 任务合并阶段的历史验证
+## 任务配置验证
 
-合并后的源码在 训练工作站 `/tmp/cyberdog-flat-task-merge.mQqT7q` 隔离副本验证，使用既有 `amp_mjlab` 环境；未改远程原仓库、NX 部署、回放或训练进程。19 项 CPU 回归通过，覆盖唯一 Flat、低站姿几何、奖励方向、历史 YAML 恢复、两套 AMP 配置与算法、续训状态、URDF/MJCF 和名义 PD。
+该版源码在 训练工作站 `/tmp/cyberdog-flat-task-merge.mQqT7q` 隔离副本验证，使用既有 `amp_mjlab` 环境；未改远程原仓库、NX 部署、回放或训练进程。19 项 CPU 回归通过，覆盖唯一 Flat、低站姿几何、奖励方向、历史 YAML 恢复、两套 AMP 配置与算法、续训状态、URDF/MJCF 和名义 PD。
 
 另将两个真实归档配置通过唯一 Flat 加载：原 Flat 保持大腿 0.66/膝 -1.17、无高度奖励；历史低站姿保持大腿 0.81598/膝 -1.42166、有高度奖励，实验名前缀也按原 YAML 恢复。真实注册表只列出上方 3 个 CyberDog 任务。原始日志、`archive-restore.json`、参考仓库审计和执行上下文均在 `artifacts/cyberdog2-flat-task-merge/`。

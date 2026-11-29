@@ -19,7 +19,7 @@ class ControlState:
     mode: str = "damping"
     stand_progress: float = 0.0
     policy_kp: float = config.POLICY_KP
-    policy_kd: float = config.POLICY_KD
+    policy_kd: tuple = config.POLICY_KD
 
 
 KEY_BINDINGS = {
@@ -60,7 +60,8 @@ def _draw(stdscr, ctrl: ControlState, state, latency_ms: float, fps: float) -> N
         f"状态      err={err_text}  电机异常={flags}  控制间隔={state.ctrl_interval * 1000:.1f}ms",
         f"姿态      roll={state.rpy[0]:+.2f}  pitch={state.rpy[1]:+.2f}  yaw={state.rpy[2]:+.2f}",
         f"推理      {latency_ms:.2f} ms   刷新 {min(fps, 99):.0f} Hz",
-        f"增益      kp={ctrl.policy_kp:.0f}  kd={ctrl.policy_kd:.1f}  ( [ ] / , . 调节 )",
+        f"增益      kp={ctrl.policy_kp:.0f}  kd髋/腿/膝="
+        f"{ctrl.policy_kd[0]:.2f}/{ctrl.policy_kd[1]:.2f}/{ctrl.policy_kd[2]:.2f}",
     ]
     for i, text in enumerate(rows):
         stdscr.addstr(2 + i, 2, text[: w - 4])
@@ -78,7 +79,7 @@ def _draw(stdscr, ctrl: ControlState, state, latency_ms: float, fps: float) -> N
 
     help_y = min(h - 5, y + 7)
     stdscr.addstr(help_y, 2, "W/S 前后   A/D 横移   Q/E 转向   0 指令清零   R 重置策略"[: w - 4])
-    stdscr.addstr(help_y + 1, 2, "空格 站立   P 运控   X 阻尼   [ ] kp   , . kd   Esc 退出"[: w - 4])
+    stdscr.addstr(help_y + 1, 2, "空格 站立   P 运控   X 阻尼   [ ] kp   , . kd±0.2   Esc 退出"[: w - 4])
     stdscr.refresh()
 
 
@@ -119,8 +120,11 @@ def run_tui(ctrl: ControlState, get_state, get_latency) -> None:
                 step = -5.0 if ch == ord("[") else 5.0
                 ctrl.policy_kp = min(100.0, max(5.0, ctrl.policy_kp + step))
             elif ch in (ord(","), ord(".")):
-                step = -0.1 if ch == ord(",") else 0.1
-                ctrl.policy_kd = min(5.0, max(0.1, round(ctrl.policy_kd + step, 2)))
+                step = -0.2 if ch == ord(",") else 0.2
+                ctrl.policy_kd = tuple(
+                    min(5.0, max(0.0, round(kd + step, 2)))
+                    for kd in ctrl.policy_kd
+                )
             elif ch in (27, ord("z")):
                 ctrl.quit_requested = True
 

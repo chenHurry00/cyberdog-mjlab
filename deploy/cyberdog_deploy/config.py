@@ -46,7 +46,7 @@ SDK_TO_TRAIN = tuple(TRAIN_JOINT_NAMES.index(n) for n in SDK_JOINT_NAMES)
 # 订阅 spi_data 后先乘 SIGNS 得到用户坐标，发送 motor_ctrl 前再乘一次。
 MOTOR_SIGNS = (1.0, -1.0, -1.0) * 4
 
-# Flat E5 model_3000 的训练默认关节角，按保存的 env.yaml 精度对齐。
+# Rough 1 ms model_2000（rough_curriculum_20261128_153746）的训练默认关节角，按保存的 env.yaml 精度对齐。
 # 顺序与 TRAIN_JOINT_NAMES 一致。
 DEFAULT_JOINT_POS = (
     -0.10944886628112674,
@@ -78,7 +78,8 @@ ACTION_DIM = 12
 STAND_KP = 60.0
 STAND_KD = 2.0
 POLICY_KP = 30.0
-POLICY_KD = 0.5
+# 训练顺序；每条腿依次为髋、大腿、小腿。Rough 1 ms 训练为统一 kd=0.5。
+POLICY_KD = (0.5,) * 12
 DAMPING_KD = 1.0
 STAND_DURATION = 2.0
 

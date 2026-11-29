@@ -136,6 +136,14 @@ class DeployRunner:
         action = self.policy.infer(obs)
         self.latency_ms = (time.perf_counter() - t0) * 1e3
 
+        if not np.isfinite(action).all():
+            # 推理输出异常时不下发，立即回到阻尼模式。
+            self.mode = Mode.DAMPING
+            self.stand_progress = 0.0
+            if self.bridge:
+                self.bridge.send_damping()
+            return
+
         if self.ctrl.reset_requested:
             self.last_action[:] = 0.0
             self.elapsed = 0.0
@@ -151,7 +159,9 @@ class DeployRunner:
 
         if self.bridge:
             kp = np.full(12, self.ctrl.policy_kp, dtype=np.float32)
-            kd = np.full(12, self.ctrl.policy_kd, dtype=np.float32)
+            kd = np.asarray(self.ctrl.policy_kd, dtype=np.float32)[
+                list(config.TRAIN_TO_SDK)
+            ]
             self.bridge.send(q_sdk, kp, kd)
         self.elapsed += config.POLICY_DT
 

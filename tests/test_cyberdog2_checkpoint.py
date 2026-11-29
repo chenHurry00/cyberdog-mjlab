@@ -195,7 +195,7 @@ class CheckpointConfigTest(unittest.TestCase):
 
 
 class RunnerResumeTest(unittest.TestCase):
-    def make_runner(self):
+    def make_runner(self, critic_dim=74):
         cfg = asdict(load_rl_cfg("CyberDog2-Flat"))
         cfg["actor"]["hidden_dims"] = (16,)
         cfg["critic"]["hidden_dims"] = (16,)
@@ -205,7 +205,8 @@ class RunnerResumeTest(unittest.TestCase):
                 if cfg[key].get(optional) is None:
                     cfg[key].pop(optional, None)
         obs = TensorDict(
-            {"actor": torch.zeros(2, 47), "critic": torch.zeros(2, 74)}, batch_size=[2]
+            {"actor": torch.zeros(2, 47), "critic": torch.zeros(2, critic_dim)},
+            batch_size=[2],
         )
         runner = VelocityOnPolicyRunner.__new__(VelocityOnPolicyRunner)
         runner.alg = PPO.construct_algorithm(
@@ -214,6 +215,32 @@ class RunnerResumeTest(unittest.TestCase):
         runner.env = SimpleNamespace(unwrapped=SimpleNamespace(common_step_counter=0))
         runner.current_learning_iteration = 0
         return runner
+
+    def test_flat_actor_initializes_rough_without_loading_critic_or_training_state(
+        self,
+    ):
+        source = self.make_runner()
+        target = self.make_runner(critic_dim=261)
+        critic_before = {
+            name: value.clone()
+            for name, value in target.alg.critic.state_dict().items()
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint = Path(directory) / "flat.pt"
+            state = source.alg.save()
+            for name, value in state["actor_state_dict"].items():
+                if "obs_normalizer" in name and value.is_floating_point():
+                    value.fill_(0.4)
+            state.update(iter=3000, infos={"env_state": {"common_step_counter": 72000}})
+            torch.save(state, checkpoint)
+            target.load(str(checkpoint), load_cfg={"actor": True}, map_location="cpu")
+            for name, value in target.alg.actor.state_dict().items():
+                torch.testing.assert_close(value, state["actor_state_dict"][name])
+            for name, value in target.alg.critic.state_dict().items():
+                torch.testing.assert_close(value, critic_before[name])
+            self.assertEqual(target.current_learning_iteration, 0)
+            self.assertEqual(target.env.unwrapped.common_step_counter, 0)
+            self.assertFalse(target.alg.optimizer.state)
 
     def test_full_resume_restores_lr_iteration_and_environment_counter(self):
         runner = self.make_runner()
@@ -231,8 +258,10 @@ class RunnerResumeTest(unittest.TestCase):
             runner.alg.learning_rate = 0.002
             runner.alg.optimizer.param_groups[0]["lr"] = 0.002
             runner.current_learning_iteration = 77
+            runner.env.unwrapped.common_step_counter = 123
             runner.load(str(checkpoint), load_cfg={"actor": True}, map_location="cpu")
             self.assertEqual(runner.current_learning_iteration, 77)
+            self.assertEqual(runner.env.unwrapped.common_step_counter, 123)
             self.assertEqual(runner.alg.learning_rate, 0.002)
             self.assertEqual(runner.alg.optimizer.param_groups[0]["lr"], 0.002)
 

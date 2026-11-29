@@ -163,7 +163,7 @@ class LcmBridge:
         self.send(zeros, zeros, zeros)
 
     def send_damping(self) -> None:
-        """高阻尼模式：kp=0, kd=10, 目标位置与力矩为零。"""
+        """高阻尼模式：kp=0, kd=config.DAMPING_KD, 目标位置与力矩为零。"""
         zeros = np.zeros(12)
         kd = np.full(12, config.DAMPING_KD, dtype=np.float32)
         self.send(zeros, zeros, kd)

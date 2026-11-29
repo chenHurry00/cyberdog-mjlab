@@ -2,9 +2,9 @@
 
 > 本页记录历史验证与诊断；设备当前状态需现场检查。访问配置见 [SSH 模板](system-provisioning.md#ssh-访问配置)。
 
-命名说明：2026-11-27 普通 Flat 已合并为唯一 `CyberDog2-Flat`，高度作为配置参数。本页 Flat25、旧 task ID 及 engine/产物路径保留为该次训练和部署的历史来源；当前注册任务及后续域随机化方案见 [sim2real-randomization.md](../cyberdog2-blind-locomotion/sim2real-randomization.md)。
+本页记录参考高度为 25 cm 的 Flat 检查点及部署验证。当前任务配置见 [执行器与随机化](../cyberdog2-blind-locomotion/sim2real-randomization.md)。
 
-用户要求将刚完成训练的新 Flat 模型部署到现有 NX。已定位为 `CyberDog2-Flat-25cm` 最终 `model_4000.pt`，检查点 SHA256 为 `8b29e9ca1d398164e21a8043ad32316842062432505e42e2cfafd2073be3e94c`，与归档评估报告一致。选择最终模型，不改用同目录其他节点。
+用户要求将刚完成训练的新 Flat 模型部署到现有 NX。目标是 25 cm 配置的 Flat 最终 `model_4000.pt`，检查点 SHA256 为 `8b29e9ca1d398164e21a8043ad32316842062432505e42e2cfafd2073be3e94c`，与归档评估报告一致。选择最终模型，不改用同目录其他节点。
 
 训练及仿真结果见 [standing-height.md](../cyberdog2-blind-locomotion/standing-height.md#flat25-正式结果)：单 seed、8/8 固定场景通过，尚不能作为真机效果结论。
 

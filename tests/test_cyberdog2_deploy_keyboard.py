@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "deploy"))
 
-from cyberdog_deploy import tui
+from cyberdog_deploy import config, tui
 
 
 class DeployKeyboardTest(unittest.TestCase):
@@ -16,7 +16,7 @@ class DeployKeyboardTest(unittest.TestCase):
             with self.subTest(mode=mode):
                 ctrl = tui.ControlState(
                     vx=0.3, vy=-0.2, wz=0.4, mode=mode,
-                    policy_kp=30.0, policy_kd=0.5,
+                    policy_kp=30.0, policy_kd=config.POLICY_KD,
                 )
                 screen = Mock()
                 screen.getch.side_effect = [ord("0"), ord("z")]
@@ -25,7 +25,7 @@ class DeployKeyboardTest(unittest.TestCase):
                     self.assertEqual((ctrl.vx, ctrl.vy, ctrl.wz), (0.0, 0.0, 0.0))
                     self.assertEqual(ctrl.mode, mode)
                     self.assertEqual(ctrl.mode_request, "")
-                    self.assertEqual((ctrl.policy_kp, ctrl.policy_kd), (30.0, 0.5))
+                    self.assertEqual((ctrl.policy_kp, ctrl.policy_kd), (30.0, config.POLICY_KD))
                     self.assertFalse(ctrl.reset_requested)
 
                 with patch.object(tui.curses, "wrapper", side_effect=lambda loop: loop(screen)), \

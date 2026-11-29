@@ -36,10 +36,47 @@ class TrainConfig:
     device: str = "cuda:0"
     enable_nan_guard: bool = True
     task: str = "CyberDog2-Flat"
+    initial_actor: Path | None = None
 
 
 def train(cfg: TrainConfig) -> None:
     configure_torch_backends()
+    if cfg.initial_actor is not None:
+        if cfg.agent.resume or cfg.task != "CyberDog2-Rough":
+            raise ValueError(
+                "initial_actor 仅用于 Flat 到 Rough 的新训练，不能与 resume 同用"
+            )
+        if not cfg.initial_actor.is_file():
+            raise FileNotFoundError(cfg.initial_actor)
+        source_env, source_agent = load_checkpoint_config(
+            cfg.initial_actor, task="CyberDog2-Flat", randomized=True
+        )
+        for label, source, target in (
+            (
+                "actor观测",
+                source_env.observations["actor"],
+                cfg.env.observations["actor"],
+            ),
+            ("动作", source_env.actions, cfg.env.actions),
+            ("actor网络", source_agent.actor, cfg.agent.actor),
+            (
+                "执行器",
+                source_env.scene.entities["robot"].articulation,
+                cfg.env.scene.entities["robot"].articulation,
+            ),
+            (
+                "关节参考",
+                source_env.scene.entities["robot"].init_state.joint_pos,
+                cfg.env.scene.entities["robot"].init_state.joint_pos,
+            ),
+            (
+                "策略时序",
+                (source_env.sim.mujoco.timestep, source_env.decimation),
+                (cfg.env.sim.mujoco.timestep, cfg.env.decimation),
+            ),
+        ):
+            if source != target:
+                raise ValueError(f"Flat actor初始化接口不兼容：{label}")
     cfg.env.seed = cfg.agent.seed
     cfg.env.sim.nan_guard.enabled = cfg.enable_nan_guard
     log_root = REPO_ROOT / "logs" / "rsl_rl" / cfg.agent.experiment_name
@@ -74,6 +111,14 @@ def train(cfg: TrainConfig) -> None:
     # 固化实际运行的代码与模型指纹，拷贝工作区也能追溯实验。
     source_paths = sorted((REPO_ROOT / "src" / "cyberdog_mjlab").rglob("*"))
     manifest = {
+        "task": cfg.task,
+        "initial_actor": {
+            "path": str(cfg.initial_actor.resolve()),
+            "sha256": hashlib.sha256(cfg.initial_actor.read_bytes()).hexdigest(),
+            "source_task": "CyberDog2-Flat",
+        }
+        if cfg.initial_actor is not None
+        else None,
         "versions": {
             name: importlib.metadata.version(name)
             for name in (
@@ -111,6 +156,16 @@ def train(cfg: TrainConfig) -> None:
         if checkpoint is not None:
             runner.load(str(checkpoint), map_location=cfg.device)
             print(f"[INFO] resume={checkpoint}", flush=True)
+        elif cfg.initial_actor is not None:
+            runner.load(
+                str(cfg.initial_actor),
+                load_cfg={"actor": True},
+                map_location=cfg.device,
+            )
+            print(
+                f"[INFO] initial_actor={cfg.initial_actor}; critic/optimizer/iteration重新初始化",
+                flush=True,
+            )
         dump_yaml(log_dir / "params" / "env.yaml", asdict(cfg.env))
         dump_yaml(log_dir / "params" / "agent.yaml", asdict(cfg.agent))
         runner.learn(

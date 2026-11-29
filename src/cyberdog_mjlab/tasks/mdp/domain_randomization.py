@@ -32,10 +32,17 @@ def reset_joints_scaled(env, env_ids, scale_range=(0.5, 1.5)):
 
 
 def push_by_episode_step(
-    env, env_ids, interval_steps=201, max_vel_xy=0.4, max_ang_vel=0.6
+    env,
+    env_ids,
+    interval_steps=201,
+    max_vel_xy=0.4,
+    max_ang_vel=0.6,
+    push_at_reset=True,
 ):
     """按回合计时覆盖 XY 和角速度；与 E5 一样包含重置后的第 0 步。"""
     ids = (env.episode_length_buf % interval_steps == 0).nonzero().flatten()
+    if not push_at_reset:
+        ids = ids[env.episode_length_buf[ids] > 0]
     if env_ids is not None:
         ids = ids[torch.isin(ids, env_ids)]
     if ids.numel() == 0:

@@ -10,7 +10,16 @@ from cyberdog_mjlab.tasks.amp.rl.runner import AmpOnPolicyRunner
 from cyberdog_mjlab.tasks.amp.rl_cfg import amp25_runner_cfg, amp_runner_cfg
 from cyberdog_mjlab.tasks.env_cfg import cyberdog2_flat_env_cfg
 from cyberdog_mjlab.tasks.rl_cfg import ppo_runner_cfg
+from cyberdog_mjlab.tasks.rough_cfg import cyberdog2_rough_env_cfg, rough_runner_cfg
 from cyberdog_mjlab.tasks.runner import VelocityOnPolicyRunner
+
+register_mjlab_task(
+    task_id="CyberDog2-Rough",
+    env_cfg=cyberdog2_rough_env_cfg(),
+    play_env_cfg=cyberdog2_rough_env_cfg(play=True),
+    rl_cfg=rough_runner_cfg(),
+    runner_cls=VelocityOnPolicyRunner,
+)
 
 register_mjlab_task(
     task_id="CyberDog2-Flat",

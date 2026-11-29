@@ -16,7 +16,11 @@
   47 维观测 → 12 维动作 → LCM motor_ctrl
 ```
 
-当前部署模块面向 **Flat 的 47→12 接口**。AMP 的 45 维策略不能直接套用该观测布局。engine、观测归一化、站姿、动作偏置和配置必须来自同一检查点。
+当前部署配置对齐 **Rough 1 ms、第 2000 轮**，使用 47→12 接口、20 ms 策略周期、KP=30、KD=0.5。部署时不使用 critic 的地形扫描。engine、观测归一化、站姿、动作偏置和配置来自同一检查点。
+
+## Rough 1 ms 候选
+
+目标检查点 SHA256 为 `f132672453884a4331e3849246ad832138776b67a81f4b2088b6995b44265970`。提交记录中的训练侧 ONNX 最大误差为 `1.19e-7`；部署配置一致性与非有限策略输出回退到阻尼均有回归覆盖。该候选尚未在 NX 构建 engine 或上机，执行流程见 [Rough 1 ms 部署](rough1ms-deployment.md)。
 
 ## 已验证内容
 
@@ -54,6 +58,8 @@ python3 scripts/run_deploy.py --engine /path/to/policy.engine --dry-run
 
 | 文档 | 内容 |
 |---|---|
+| [Rough 1 ms 部署](rough1ms-deployment.md) | 当前候选、训练/部署配置与上机流程 |
+| [按关节 KD 部署](flat-perjoint-deployment.md) | 12 维 KD、键盘调节与历史验证 |
 | [设备软件与硬件参考](nx-inventory.md) | 系统、相机、存储与 USB 掉线诊断 |
 | [系统配置与恢复](system-provisioning.md) | pip、PyCUDA、环境检查与 SSH 模板 |
 | [TensorRT 链路](tensorrt-pipeline.md) | 最小 MLP 的导出与推理实验，区别于正式策略 |

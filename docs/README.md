@@ -4,7 +4,8 @@
 
 | 路线 | 内容 | 入口 |
 |---|---|---|
-| 仿真与训练 | Flat PPO、AMP、专家数据与历史评估 | [训练总览](cyberdog2-blind-locomotion/README.md) |
+| 仿真与训练 | Flat / Rough PPO、AMP、专家数据与评估 | [训练总览](cyberdog2-blind-locomotion/README.md) |
+| Rough 地形 | 地形课程、专用评估与已训练候选 | [地形训练](cyberdog2-blind-locomotion/rough-terrain.md) |
 | 动力学与随机化 | 固件 PD、误差保护、动作延迟与 sim-to-real 取舍 | [设计与验证](cyberdog2-blind-locomotion/sim2real-randomization.md) |
 | 模型部署 | ONNX、TensorRT、LCM 和终端控制 | [部署总览](cyberdog2-nx-deploy/README.md) |
 | 设备准备 | Jetson 软件栈、系统恢复与 SSH 配置模板 | [系统配置](cyberdog2-nx-deploy/system-provisioning.md) |

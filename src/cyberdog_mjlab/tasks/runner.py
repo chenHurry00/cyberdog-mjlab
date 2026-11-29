@@ -41,7 +41,10 @@ class VelocityOnPolicyRunner(MjlabOnPolicyRunner):
         strict: bool = True,
         map_location: str | None = None,
     ) -> dict:
+        previous_counter = self.env.unwrapped.common_step_counter
         infos = super().load(path, load_cfg, strict, map_location)
+        if load_cfg is not None and not load_cfg.get("iteration", False):
+            self.env.unwrapped.common_step_counter = previous_counter
         if load_cfg is None or load_cfg.get("optimizer", False):
             # PPO 的自适应调度使用独立标量，不能只还原 Adam 的 param_groups。
             self.alg.learning_rate = self.alg.optimizer.param_groups[0]["lr"]
