@@ -81,26 +81,29 @@ python scripts/check_cyberdog2.py --device cuda:0 --num-envs 16
 ### 3. 开始训练
 
 ```bash
-python scripts/train_cyberdog2.py --device cuda:0
+python scripts/train_cyberdog2.py
 ```
+
+四个训练入口均默认使用 `cuda:0`，Flat / AMP 默认 4096 个环境，Rough 默认 2048 个；直接运行脚本即可使用对应训练配置。需要调整显存占用时，可通过 `--env.scene.num-envs 1024` 覆盖环境数。回放默认使用 1 个环境。
 
 训练输出位于 `logs/rsl_rl/`，包含检查点、解析后的 `params/` 和源码/资产指纹。完整参数通过各脚本的 `--help` 查看。
 
 ## 训练任务
 
-| 任务 ID | 方法 | Actor / Critic / Action | 训练入口 |
-|---|---|---|---|
-| `CyberDog2-Flat` | PPO；固件 PD、延迟和域随机化；参考高度 0.25 m | 47 / 74 / 12 | `scripts/train_cyberdog2.py` |
-| `CyberDog2-Rough` | PPO；平地、起伏、坡道和台阶课程；地形扫描进入 critic | 47 / 261 / 12 | `scripts/train_rough_cyberdog2.py` |
-| `CyberDog2-AMP-Flat` | AMP；原高度专家与站姿 | 45 / 72 / 12 | `scripts/train_amp_cyberdog2.py` |
-| `CyberDog2-AMP-Flat-25cm` | AMP；25 cm 专家、站姿与高度目标 | 45 / 72 / 12 | `scripts/train_amp25_cyberdog2.py` |
+| 任务 ID | 方法 | Actor / Critic / Action | 默认环境数 | 训练入口 |
+|---|---|---|---|---|
+| `CyberDog2-Flat` | PPO；固件 PD、延迟和域随机化；参考高度 0.25 m | 47 / 74 / 12 | 4096 | `scripts/train_cyberdog2.py` |
+| `CyberDog2-Rough` | PPO；平地、起伏、坡道和台阶课程；地形扫描进入 critic | 47 / 261 / 12 | 2048 | `scripts/train_rough_cyberdog2.py` |
+| `CyberDog2-AMP-Flat` | AMP；原高度专家与站姿 | 45 / 72 / 12 | 4096 | `scripts/train_amp_cyberdog2.py` |
+| `CyberDog2-AMP-Flat-25cm` | AMP；25 cm 专家、站姿与高度目标 | 45 / 72 / 12 | 4096 | `scripts/train_amp25_cyberdog2.py` |
 
 ```bash
-python scripts/train_amp_cyberdog2.py --device cuda:0
-python scripts/train_amp25_cyberdog2.py --device cuda:0
+python scripts/train_amp_cyberdog2.py
+python scripts/train_amp25_cyberdog2.py
+python scripts/train_rough_cyberdog2.py
 
-# Rough：从 Flat actor 初始化
-python scripts/train_rough_cyberdog2.py --device cuda:0 \
+# 可选：Rough 从 Flat actor 初始化
+python scripts/train_rough_cyberdog2.py \
   --initial-actor "logs/rsl_rl/<flat-experiment>/<run>/model_<iteration>.pt"
 ```
 

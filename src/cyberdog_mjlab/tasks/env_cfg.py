@@ -266,7 +266,7 @@ def cyberdog2_base_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
             entities={"robot": get_robot_cfg()},
             terrain=TerrainEntityCfg(terrain_type="plane"),
             sensors=(feet, nonfeet),
-            num_envs=1,
+            num_envs=1 if play else 4096,
             extent=2.0,
         ),
         observations={

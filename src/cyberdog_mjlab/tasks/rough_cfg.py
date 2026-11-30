@@ -120,6 +120,7 @@ def rough_terrain_cfg():
 
 def cyberdog2_rough_env_cfg(play=False):
     cfg = cyberdog2_flat_env_cfg(play)
+    cfg.scene.num_envs = 1 if play else 2048
     cfg.scene.terrain = TerrainEntityCfg(
         terrain_type="generator",
         terrain_generator=rough_terrain_cfg(),
